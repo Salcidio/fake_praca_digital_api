@@ -1,0 +1,20 @@
+venv/*
+*.env
+/.agent/
+.venv
+/.agent/
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Env
+.env
+
+
+# Logs
+*.log
+ 
+# IDE
+.vscode

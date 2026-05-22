@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo Story | Praça Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4757;
+            --secondary: #2f3542;
+            --accent: #7bed9f;
+            --bg-dark: #0a0a0c;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+            --text-dim: #a4b0be;
+
+            /* Story Backgrounds matching Backend Enums */
+            --bg-sunset: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            --bg-ocean: linear-gradient(135deg, #2af598 0%, #009efd 100%);
+            --bg-forest: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --bg-royal: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --bg-midnight: #000000;
+            --bg-golden: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            --bg-sky: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            --bg-rose: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --bg-neon: linear-gradient(135deg, #232526 0%, #414345 100%);
+            --bg-minimal: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .phone-container {
+            width: 380px;
+            height: 780px;
+            background: #1e1e24;
+            border-radius: 40px;
+            border: 8px solid #333;
+            position: relative;
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .status-bar {
+            height: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 25px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        .header {
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 10;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            width: 35px;
+            height: 35px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .preview-area {
+            flex: 1;
+            margin: 10px 15px;
+            border-radius: 25px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: #111;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .preview-area.SUNSET_ORANGE {
+            background: var(--bg-sunset);
+            color: #8a3438;
+        }
+
+        .preview-area.OCEAN_BLUE {
+            background: var(--bg-ocean);
+        }
+
+        .preview-area.FOREST_GREEN {
+            background: var(--bg-forest);
+        }
+
+        .preview-area.ROYAL_PURPLE {
+            background: var(--bg-royal);
+        }
+
+        .preview-area.MIDNIGHT_BLACK {
+            background: var(--bg-midnight);
+        }
+
+        .preview-area.GOLDEN_LIGHT {
+            background: var(--bg-golden);
+            color: #8a5a00;
+        }
+
+        .preview-area.SKY_MORNING {
+            background: var(--bg-sky);
+            color: #2c3e50;
+        }
+
+        .preview-area.ROSE_PINK {
+            background: var(--bg-rose);
+        }
+
+        .preview-area.NEON_DARK {
+            background: var(--bg-neon);
+        }
+
+        .preview-area.MINIMAL_WHITE {
+            background: var(--bg-minimal);
+            color: #000;
+        }
+
+        .preview-content {
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.2;
+            word-wrap: break-word;
+            z-index: 2;
+        }
+
+        #media-preview {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .controls {
+            padding: 20px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 30px 30px 0 0;
+            z-index: 20;
+        }
+
+        .type-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .type-btn {
+            flex: 1;
+            padding: 12px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            color: var(--text-dim);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .type-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 10px 20px rgba(255, 71, 87, 0.3);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 15px;
+            color: white;
+            resize: none;
+            height: 80px;
+            font-weight: 500;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .scroll-container {
+            overflow-x: auto;
+            display: flex;
+            gap: 10px;
+            padding-bottom: 5px;
+            scrollbar-width: none;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .color-dot {
+            min-width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .color-dot.active {
+            border-color: white;
+            transform: scale(1.1);
+        }
+
+        .post-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(90deg, #ff4757, #ff6b81);
+            border: none;
+            border-radius: 18px;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .post-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 71, 87, 0.4);
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .file-btn {
+            width: 100%;
+            padding: 15px;
+            background: rgba(123, 237, 159, 0.1);
+            border: 1px dashed var(--accent);
+            border-radius: 15px;
+            color: var(--accent);
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .file-btn:hover {
+            background: rgba(123, 237, 159, 0.2);
+        }
+
+        input[type="file"] {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="phone-container">
+        <div class="status-bar">
+            <span>9:41</span>
+            <div style="display: flex; gap: 5px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="header">
+            <h1>Criar Story</h1>
+            <div class="close-btn">
+                <svg width="20" height="20" fill="white" viewBox="0 0 24 24">
+                    <path
+                        d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="preview-area MIDNIGHT_BLACK" id="preview-area">
+            <video id="media-preview" autoplay muted loop></video>
+            <img id="img-preview"
+                style="position: absolute; top:0; left:0; width:100%; height:100%; object-fit: cover; display: none;">
+            <div class="preview-content floating" id="preview-text">
+                Digite sua mensagem...
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="type-selector">
+                <div class="type-btn active" data-type="TEXT">Texto</div>
+                <div class="type-btn" data-type="IMAGE">Imagem</div>
+                <div class="type-btn" data-type="VIDEO">Vídeo</div>
+            </div>
+
+            <div id="text-controls">
+                <div class="input-group">
+                    <label>Conteúdo do Texto</label>
+                    <textarea id="text-input" placeholder="O que você está pensando?"></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>Fundo do Story</label>
+                    <div class="scroll-container">
+                        <div class="color-dot active" style="background: var(--bg-midnight);" data-bg="MIDNIGHT_BLACK">
+                        </div>
+                        <div class="color-dot" style="background: var(--bg-sunset);" data-bg="SUNSET_ORANGE"></div>
+                        <div class="color-dot" style="background: var(--bg-ocean);" data-bg="OCEAN_BLUE"></div>
+                        <div class="color-dot" style="background: var(--bg-forest);" data-bg="FOREST_GREEN"></div>
+                        <div class="color-dot" style="background: var(--bg-royal);" data-bg="ROYAL_PURPLE"></div>
+                        <div class="color-dot" style="background: var(--bg-golden);" data-bg="GOLDEN_LIGHT"></div>
+                        <div class="color-dot" style="background: var(--bg-sky);" data-bg="SKY_MORNING"></div>
+                        <div class="color-dot" style="background: var(--bg-rose);" data-bg="ROSE_PINK"></div>
+                        <div class="color-dot" style="background: var(--bg-neon);" data-bg="NEON_DARK"></div>
+                        <div class="color-dot" style="background: var(--bg-minimal);" data-bg="MINIMAL_WHITE"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="media-controls" style="display: none;">
+                <div class="file-input-wrapper">
+                    <div class="file-btn">Selecionar Arquivo</div>
+                    <input type="file" id="file-upload" accept="image/*,video/*">
+                </div>
+            </div>
+
+            <button class="post-btn">
+                <span>Publicar Agora</span>
+                <svg width="20" height="20" fill="white" viewBox="0 0 24 24">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const previewArea = document.getElementById('preview-area');
+        const previewText = document.getElementById('preview-text');
+        const textInput = document.getElementById('text-input');
+        const typeBtns = document.querySelectorAll('.type-btn');
+        const colorDots = document.querySelectorAll('.color-dot');
+        const videoPreview = document.getElementById('media-preview');
+        const imgPreview = document.getElementById('img-preview');
+        const fileUpload = document.getElementById('file-upload');
+        const textControls = document.getElementById('text-controls');
+        const mediaControls = document.getElementById('media-controls');
+
+        let currentType = 'TEXT';
+        let currentBg = 'MIDNIGHT_BLACK';
+
+        // Story Type Logic
+        typeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                typeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentType = btn.dataset.type;
+
+                if (currentType === 'TEXT') {
+                    textControls.style.display = 'block';
+                    mediaControls.style.display = 'none';
+                    previewText.style.display = 'block';
+                    videoPreview.style.display = 'none';
+                    imgPreview.style.display = 'none';
+                } else {
+                    textControls.style.display = 'none';
+                    mediaControls.style.display = 'block';
+                    previewText.style.display = 'none';
+                }
+            });
+        });
+
+        // Background Logic
+        colorDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                colorDots.forEach(d => d.classList.remove('active'));
+                dot.classList.add('active');
+
+                previewArea.className = 'preview-area ' + dot.dataset.bg;
+                currentBg = dot.dataset.bg;
+            });
+        });
+
+        // Text Input Logic
+        textInput.addEventListener('input', (e) => {
+            previewText.innerText = e.target.value || 'Digite sua mensagem...';
+        });
+
+        // Media Upload Preview Logic
+        fileUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const url = URL.createObjectURL(file);
+            if (file.type.startsWith('image')) {
+                imgPreview.src = url;
+                imgPreview.style.display = 'block';
+                videoPreview.style.display = 'none';
+            } else {
+                videoPreview.src = url;
+                videoPreview.style.display = 'block';
+                imgPreview.style.display = 'none';
+            }
+        });
+
+        // Publish Logic (Mock for now)
+        document.querySelector('.post-btn').addEventListener('click', () => {
+            const btn = document.querySelector('.post-btn');
+            btn.innerHTML = '<span>Enviando...</span>';
+            btn.style.opacity = '0.7';
+
+            setTimeout(() => {
+                alert('Story publicado com sucesso! 🚀');
+                btn.innerHTML = '<span>Publicar Agora</span><svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>';
+                btn.style.opacity = '1';
+            }, 1500);
+        });
+    </script>
+</body>
+
+</html>

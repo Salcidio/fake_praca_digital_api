@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carregamento Rejeitado</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .wrapper {
+            max-width: 520px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
+        }
+
+        .header {
+            background: #111;
+            padding: 28px 32px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #fff;
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .body {
+            padding: 32px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #FEE2E2;
+            color: #991B1B;
+            border-radius: 6px;
+            padding: 5px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 22px;
+            color: #111;
+            margin: 0 0 8px;
+        }
+
+        p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0 0 14px;
+        }
+
+        .info-box {
+            background: #f8f8f8;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 20px 0;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .info-row:last-child {
+            border: none;
+        }
+
+        .info-label {
+            color: #888;
+        }
+
+        .info-value {
+            color: #111;
+            font-weight: 600;
+        }
+
+        .reason-box {
+            background: #FEF2F2;
+            border-left: 4px solid #EF4444;
+            border-radius: 0 6px 6px 0;
+            padding: 14px 16px;
+            font-size: 14px;
+            color: #7F1D1D;
+            margin: 20px 0;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 26px;
+            background: #111;
+            color: #fff !important;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            margin: 16px 0;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px 32px;
+            font-size: 12px;
+            color: #aaa;
+            border-top: 1px solid #f0f0f0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="header">
+            <h1>{{ project_name }}</h1>
+        </div>
+        <div class="body">
+            <span class="badge">❌ Não Aprovado</span>
+            <h2>Pedido Rejeitado</h2>
+            <p>Olá, <strong>{{ user_name }}</strong>!</p>
+            <p>O seu pedido de carregamento não pôde ser processado.</p>
+
+            <div class="info-box">
+                <div class="info-row">
+                    <span class="info-label">Valor</span>
+                    <span class="info-value">{{ valor }} AOA</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Método</span>
+                    <span class="info-value">{{ metodo }}</span>
+                </div>
+            </div>
+
+            {% if notas_admin %}
+            <div class="reason-box">
+                <strong>Motivo:</strong> {{ notas_admin }}
+            </div>
+            {% endif %}
+
+            <p>Pode tentar novamente com os dados corretos ou contactar o suporte.</p>
+            <a href="{{ suporte_url }}" class="button">Contactar Suporte</a>
+
+            <p>Atenciosamente,<br>Equipa <strong>{{ project_name }}</strong></p>
+        </div>
+        <div class="footer">&copy; {{ current_year }} {{ project_name }}</div>
+    </div>
+</body>
+
+</html>

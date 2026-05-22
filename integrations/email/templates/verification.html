@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificação Praça Digital</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .header {
+            background-color: #FF6B00;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 150px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .content {
+            padding: 40px;
+            color: #333333;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #666666;
+            margin-bottom: 32px;
+        }
+
+        .code-container {
+            background-color: #FFF5EE;
+            border: 2px dashed #FF6B00;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+            display: inline-block;
+        }
+
+        .code {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: 8px;
+            color: #FF6B00;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .footer {
+            padding: 30px;
+            background-color: #fafafa;
+            color: #999999;
+            font-size: 13px;
+            text-align: center;
+            border-top: 1px solid #eeeeee;
+        }
+
+        .support-link {
+            color: #FF6B00;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media only screen and (max-width: 600px) {
+            .container {
+                margin: 0;
+                border-radius: 0;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <!-- Espaço para o logotipo -->
+            <img src="https://pracadigital.com/assets/logo-white.png" alt="Praça Digital" class="logo"
+                onerror="this.style.display='none'">
+            <div style="color: white; font-size: 28px; font-weight: 800; letter-spacing: -1px;">PRACA DIGITAL</div>
+        </div>
+        <div class="content">
+            <h1>Verifique seu acesso</h1>
+            <p>Olá! Use o código de segurança abaixo para confirmar sua identidade na Praça Digital. Este código é
+                válido por 15 minutos.</p>
+
+            <div class="code-container">
+                <div class="code">{{ code }}</div>
+            </div>
+
+            <p>Se você não solicitou esta verificação, pode ignorar este email com segurança ou entrar em contato com
+                nossa <a href="#" class="support-link">equipe de suporte</a>.</p>
+        </div>
+        <div class="footer">
+            &copy; {{ current_year }} Praça Digital. Todos os direitos reservados.<br>
+            Cuidando da sua segurança digital.
+        </div>
+    </div>
+</body>
+
+</html>
